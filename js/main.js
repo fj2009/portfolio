@@ -97,7 +97,6 @@
   var panel = document.getElementById('nav-panel');
   var navIcon = document.getElementById('nav-icon');
   var header = document.getElementById('site-header');
-  var brand = document.getElementById('brand');
   var track = document.getElementById('mtrack');
 
   /* ----------------------------- Carrusel de tecnologías ----------------------------- */
@@ -125,9 +124,9 @@
     ['Twilio', 'Twilio', 'twilio', '#F22F46'],
     ['LangGraph', 'LangGraph', 'langgraph', '#4ADE80'],
     ['ElevenLabs', 'ElevenLabs', 'elevenlabs', 'var(--ink)'],
-    ['Crypto1', 'Crypto1', 'key', '#FB923C'],
-    ['Pentesting', 'Pentesting', 'terminal', '#FB923C'],
-    ['Electrónica', 'Electronics', 'chip', '#10B981'],
+    ['Crypto1', 'Crypto1', 'key', 'var(--secondary)'],
+    ['Pentesting', 'Pentesting', 'terminal', 'var(--secondary)'],
+    ['Electrónica', 'Electronics', 'chip', 'var(--secondary)'],
     ['Automatización', 'Automation', 'zap', '#F59E0B'],
     ['SSI', 'SSI', 'badge', '#A855F7']
   ];
@@ -232,18 +231,36 @@
     requestAnimationFrame(function () {
       ticking = false;
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var s = y > 24;
+      var s = y > 8;
       if (s === scrolled) return;
       scrolled = s;
       header.classList.toggle('is-scrolled', s);
-      if (brand) {
-        brand.setAttribute('tabindex', s ? '0' : '-1');
-        brand.setAttribute('aria-hidden', s ? 'false' : 'true');
-      }
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ----------------------------- Enlace activo (scrollspy) ----------------------------- */
+  var navLinks = qa('.navlink');
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var linkById = {};
+    navLinks.forEach(function (a) {
+      linkById[a.getAttribute('href').slice(1)] = a;
+    });
+    var setActive = function (id) {
+      navLinks.forEach(function (a) { a.classList.toggle('active', a === linkById[id]); });
+      qa('.panel-link', panel).forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    Object.keys(linkById).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) spy.observe(s);
+    });
+  }
 
   /* ----------------------------- Menú móvil ----------------------------- */
   function setMenu(open) {
