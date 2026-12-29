@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItoxCard — Portfolio</title>
+<meta name="description" content="ItoxCard (fj2009) — portfolio de ciberseguridad, electrónica, criptografía aplicada, automatización con IA y desarrollo web.">
+<meta name="author" content="ItoxCard">
+<meta name="theme-color" content="#0e0e0e">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ItoxCard — Portfolio">
+<meta property="og:description" content="Ciberseguridad, electrónica, criptografía aplicada, automatización con IA y desarrollo web.">
+<meta property="og:url" content="https://fj2009.github.io/portfolio/">
+<meta property="og:image" content="https://fj2009.github.io/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fj2009.github.io/portfolio/">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Aplica tema e idioma guardados antes de pintar (evita parpadeos) -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (l === 'en' || l === 'es') d.lang = l;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/icons.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#about" data-i18n="skip">Saltar al contenido</a>
+
+<!-- ============================ CABECERA ============================ -->
+<header class="site-header" id="site-header">
+  <div class="navbar">
+    <a class="brand" href="#top" id="brand" tabindex="-1" aria-hidden="true">ItoxCard</a>
+
+    <nav class="nav-desktop" aria-label="Principal" data-i18n-label="navAria">
+      <a class="navlink" href="#about" data-i18n="navAbout">Sobre mí</a>
+      <a class="navlink" href="#stack" data-i18n="navStack">Tecnologías</a>
+      <a class="navlink" href="#focus" data-i18n="navFocus">Enfoque</a>
+      <a class="navlink" href="#projects" data-i18n="navProjects">Proyectos</a>
+      <a class="navlink" href="#contact" data-i18n="navContact">Contacto</a>
+      <div class="controls">
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="theme-btn js-theme" aria-label="Cambiar a modo oscuro">
+          <svg class="ti" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><g class="moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg>
+        </button>
+      </div>
+    </nav>
+
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="nav-icon" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <div class="nav-panel" id="nav-panel">
+      <a class="panel-link pitem" href="#about" data-i18n="navAbout">Sobre mí</a>
+      <a class="panel-link pitem" href="#stack" data-i18n="navStack">Tecnologías</a>
+      <a class="panel-link pitem" href="#focus" data-i18n="navFocus">Enfoque</a>
+      <a class="panel-link pitem" href="#projects" data-i18n="navProjects">Proyectos</a>
+      <a class="panel-link pitem" href="#contact" data-i18n="navContact">Contacto</a>
+      <div class="controls panel-controls pitem">
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="theme-btn js-theme" aria-label="Cambiar a modo oscuro">
+          <svg class="ti" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><g class="moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================ INICIO ============================ -->
+  <section class="hero" id="top">
+    <div class="hero-bg a-fade" aria-hidden="true" style="animation-delay: .2s">
+      <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+        <g>
+          <path class="route" d="M0 190H220V120H520V190H780"/>
+          <path class="route" d="M1440 170H1210V250H1000V170H820"/>
+          <path class="route" d="M0 560H280V620H600V540H760"/>
+          <path class="route" d="M1440 590H1140V520H920V590H720"/>
+          <path class="route" d="M90 0V240H330V320"/>
+          <path class="route" d="M1350 720V470H1100V400"/>
+        </g>
+        <g>
+          <path class="pulse" pathLength="100" d="M0 190H220V120H520V190H780" style="animation-duration: 8s; animation-delay: -1s"/>
+          <path class="pulse" pathLength="100" d="M1440 170H1210V250H1000V170H820" style="animation-duration: 10s; animation-delay: -4s"/>
+          <path class="pulse" pathLength="100" d="M0 560H280V620H600V540H760" style="animation-duration: 7s; animation-delay: -2s"/>
+          <path class="pulse" pathLength="100" d="M1440 590H1140V520H920V590H720" style="animation-duration: 11s; animation-delay: -6s"/>
+          <path class="pulse" pathLength="100" d="M90 0V240H330V320" style="animation-duration: 9s; animation-delay: -3s"/>
+          <path class="pulse" pathLength="100" d="M1350 720V470H1100V400" style="animation-duration: 12s; animation-delay: -8s"/>
+        </g>
+        <g>
+          <circle class="node" cx="780" cy="190" r="3.5"/>
+          <circle class="node" cx="820" cy="170" r="3.5"/>
+          <circle class="node" cx="760" cy="540" r="3.5"/>
+          <circle class="node" cx="720" cy="590" r="3.5"/>
+          <circle class="node" cx="330" cy="320" r="3.5"/>
+          <circle class="node" cx="1100" cy="400" r="3.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-main">
+      <h1 class="a-rise" style="animation-delay: .1s">ItoxCard<span class="cursor" aria-hidden="true">_</span></h1>
+      <p class="hero-role a-reveal" id="hero-role" style="animation-delay: .7s" data-i18n="heroRole">Ciberseguridad · Electrónica · Automatización</p>
+      <div class="hero-actions a-fade" style="animation-delay: 1.8s">
+        <a class="btn" href="#projects" data-i18n="heroProjects">Ver proyectos</a>
+        <a class="btn btn-outline" href="https://github.com/fj2009" rel="noopener" target="_blank" data-i18n="heroGithub">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="hero-hint a-fade" style="animation-delay: 2.4s">
+      <span class="label" data-i18n="scrollHint">Desplázate hacia abajo</span>
+      <svg class="a-bob" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ============================ SOBRE MÍ ============================ -->
+  <section class="section scroll-in" id="about">
+    <h2 data-i18n="aboutTitle">Sobre mí</h2>
+    <div class="section-col">
+      <div class="about-top">
+        <img class="about-photo" src="assets/avatar.png" alt="Avatar de ItoxCard" width="280" height="350">
+        <div class="about-text">
+          <p data-i18n="aboutText">Me apasiona la ciberseguridad, las redes y la electrónica. Construyo herramientas propias —de pentesting, criptografía aplicada, agentes de IA y web— con foco en lo offline, las pocas dependencias y la documentación clara.</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <div class="fact-k label" data-i18n="factFocus">Enfoque</div>
+          <div class="fact-v" data-i18n="factFocusValue">Ciberseguridad · Criptografía aplicada · Electrónica</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k label" data-i18n="factStack">Stack</div>
+          <div class="fact-v" data-i18n="factStackValue">Python · FastAPI · Next.js · PostgreSQL · Docker</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k label" data-i18n="factGithub">GitHub</div>
+          <div class="fact-v"><a href="https://github.com/fj2009" rel="noopener" target="_blank">@fj2009</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TECNOLOGÍAS ============================ -->
+  <section class="section scroll-in" id="stack">
+    <h2 data-i18n="stackTitle">Tecnologías</h2>
+
+    <!-- Carrusel decorativo: lo genera js/main.js con js/icons.js -->
+    <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+    <div class="stack-groups">
+      <div class="stack-group">
+        <h3 class="stack-title" data-i18n="groupSec">Ciberseguridad y redes</h3>
+        <ul class="techs"><li class="tech">Kali Linux</li><li class="tech">Nmap</li><li class="tech">Metasploit</li><li class="tech">Gobuster</li><li class="tech">ffuf</li><li class="tech">Ed25519</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3 class="stack-title" data-i18n="groupLang">Lenguajes</h3>
+        <ul class="techs"><li class="tech">Python</li><li class="tech">TypeScript</li><li class="tech">JavaScript</li><li class="tech">HTML</li><li class="tech">CSS</li><li class="tech">SQL</li><li class="tech">Shell</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3 class="stack-title" data-i18n="groupBackend">Backend, datos e IA</h3>
+        <ul class="techs"><li class="tech">FastAPI</li><li class="tech">PostgreSQL</li><li class="tech">SQLite</li><li class="tech">Next.js</li><li class="tech">Docker</li><li class="tech">Twilio</li><li class="tech">LangGraph</li><li class="tech">ElevenLabs</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3 class="stack-title" data-i18n="groupHardware">Hardware y automatización</h3>
+        <ul class="techs"><li class="tech" data-i18n="techElectronics">Electrónica</li><li class="tech" data-i18n="techEmbedded">Sistemas embebidos</li><li class="tech" data-i18n="techAutomation">Automatización industrial</li><li class="tech" data-i18n="techLadder">Lógica cableada</li><li class="tech">CADe_SIMU</li><li class="tech">Linux</li><li class="tech">Git</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3 class="stack-title" data-i18n="groupBlockchain">Blockchain y SSI</h3>
+        <ul class="techs"><li class="tech">Ethereum</li><li class="tech">Solidity</li><li class="tech">Hardhat</li><li class="tech" data-i18n="techSSI">Identidad autosoberana (SSI)</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ENFOQUE ============================ -->
+  <section class="section scroll-in" id="focus">
+    <h2 data-i18n="focusTitle">Enfoque</h2>
+    <ol class="timeline">
+      <li class="tl-item">
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3 class="tl-role" data-i18n="focus1Title">Ciberseguridad y pentesting</h3>
+          <p class="tl-desc" data-i18n="focus1Text">Automatizo auditorías autorizadas de principio a fin: lanzamiento de herramientas, captura de evidencia y generación de informes técnicos firmados con Ed25519.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3 class="tl-role" data-i18n="focus2Title">Criptografía aplicada y hardware</h3>
+          <p class="tl-desc" data-i18n="focus2Text">Estudio cifrados y protocolos reales en laboratorios propios, como Crypto1 en MIFARE Classic, sin perder de vista la electrónica y la automatización industrial.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3 class="tl-role" data-i18n="focus3Title">IA y automatización</h3>
+          <p class="tl-desc" data-i18n="focus3Text">Construyo agentes de voz y sistemas autónomos capaces de trabajar solos 24/7, con IA local cuando el proyecto lo permite y paneles oscuros para supervisarlos.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3 class="tl-role" data-i18n="focus4Title">Web y SaaS</h3>
+          <p class="tl-desc" data-i18n="focus4Text">Desarrollo aplicaciones con Next.js y FastAPI, experiencias sin fricción y actualizaciones en tiempo real para negocios reales.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================ PROYECTOS ============================ -->
+  <section class="section scroll-in" id="projects">
+    <h2 data-i18n="projectsTitle">Proyectos</h2>
+    <div class="section-col">
+      <div class="projects">
+        <a class="project" href="https://github.com/fj2009/VulnFlow" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">VulnFlow</div><span class="label">Python · FastAPI</span></div>
+          <p class="project-desc" data-i18n="proj1">Orquestador de pentesting con panel oscuro offline e informes técnicos Markdown + PDF firmados digitalmente con Ed25519.</p>
+        </a>
+        <a class="project" href="https://github.com/fj2009/crypto1-lab" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">crypto1-lab</div><span class="label">Python</span></div>
+          <p class="project-desc" data-i18n="proj2">Laboratorio en Python puro que simula Crypto1 (MIFARE Classic) y recupera claves con mfkey32v2 y mfkey64 sobre trazas sintéticas.</p>
+        </a>
+        <a class="project" href="https://github.com/fj2009/callflow-ai" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">callflow-ai</div><span class="label">Python · TypeScript</span></div>
+          <p class="project-desc" data-i18n="proj3">Agente de voz con IA para call center: atiende llamadas, resuelve dudas, vende y escala a un humano, con dashboard en tiempo real.</p>
+        </a>
+        <a class="project" href="https://github.com/fj2009/grok-quant" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">grok-quant</div><span class="label">Python</span></div>
+          <p class="project-desc" data-i18n="proj4">Mesa autónoma de paper trading 24/7 con 7 agentes, IA local sin clave y panel oscuro offline.</p>
+        </a>
+        <a class="project" href="https://github.com/fj2009/pase" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">pase</div><span class="label">Next.js · TypeScript</span></div>
+          <p class="project-desc" data-i18n="proj5">SaaS de hostelería: carta QR, comandas, pase de cocina y seguimiento público en tiempo real para restaurantes.</p>
+        </a>
+        <a class="project" href="https://github.com/fj2009/Secure-films-beta-2" rel="noopener" target="_blank">
+          <div class="project-head"><div class="project-name">Secure-films-beta-2</div><span class="label">Python · Shell</span></div>
+          <p class="project-desc" data-i18n="proj6">Gestor de archivos cifrados por terminal con usuarios, permisos y cifrado/descifrado de acceso controlado.</p>
+        </a>
+      </div>
+      <a class="link" href="https://github.com/fj2009?tab=repositories" style="align-self: flex-start" rel="noopener" target="_blank"><span data-i18n="allRepos">Todos los repositorios en GitHub</span> →</a>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACTO ============================ -->
+  <section class="section scroll-in" id="contact">
+    <h2 data-i18n="contactTitle">Contacto</h2>
+    <div class="section-col">
+      <div class="open-status"><span class="live" aria-hidden="true"></span><span data-i18n="openText">Abierto a nuevos proyectos</span></div>
+      <p class="contact-text" data-i18n="contactText">¿Tienes una idea, un proyecto o una colaboración en mente? La forma más rápida de contactarme es por GitHub: abre un issue o mencióname en cualquier repositorio.</p>
+      <div class="contact-links">
+        <a class="btn" href="https://github.com/fj2009" rel="noopener" target="_blank">GitHub · @fj2009</a>
+        <a class="btn btn-outline" href="https://github.com/fj2009?tab=repositories" rel="noopener" target="_blank" data-i18n="contactRepos">Ver repositorios</a>
+        <a class="link" href="https://github.com/fj2009/crypto1-lab" rel="noopener" target="_blank">crypto1-lab →</a>
+        <a class="link" href="https://github.com/fj2009/VulnFlow" rel="noopener" target="_blank">VulnFlow →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer label">
+    <span>© 2026 ItoxCard</span>
+    <span>fj2009 · <a href="https://github.com/fj2009" rel="noopener" target="_blank">GitHub</a></span>
+  </footer>
+
+</main>
+</body>
+</html>
